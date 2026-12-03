@@ -1069,10 +1069,7 @@ async def send_price_message(update_or_query, context, mode):
                 f"👉 **即時報價：{final:.2f} TWD**\n\n"
             )
             if mode == "tw2u":
-                msg += (
-                    f"⚠️ 行情來源：{market_data['source']} USDT/TWD 即時報價，"
-                    f"並加計系統加碼 {CURRENT_SPREAD:.2f} TWD。"
-                )
+                msg += "⚠️ 本報價參考台灣銀行美元現金銀行賣出價及當下C2C市場波動浮動調整。"
             else:
                 msg += f"⚠️ 行情來源：{market_data['source']} USDT/TWD 即時報價。"
             await func(msg, parse_mode="Markdown", reply_markup=keyboard)
